@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-red: #e23744;
+            --dark-red: #cb202d;
+            --light-gray: #f8f8f8;
+            --medium-gray: #e8e8e8;
+            --dark-gray: #686b78;
+            --text-gray: #93959f;
+            --white: #ffffff;
+            --black: #1c1c1c;
+        }
+
+        body {
+            background-color: var(--light-gray);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 1px 5px rgba(243, 117, 117, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-login, .btn-signup {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            background-color: transparent;
+        }
+
+        .btn-signup {
+            border: none;
+            color: var(--white);
+            background-color: var(--primary-red);
+        }
+
+        .btn-login:hover {
+            background-color: rgba(226, 55, 68, 0.1);
+        }
+
+        .btn-signup:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                              url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/394c11eb-76cd-452a-a0df-67b49cd9e2aa.png');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            display: flex;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* Cities Section */
+        .cities-section {
+            padding: 50px 8%;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .city-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .city-image {
+            height: 120px;
+            overflow: hidden;
+        }
+
+        .city-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .city-card:hover .city-image img {
+            transform: scale(1.05);
+        }
+
+        .city-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .city-info h3 {
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .city-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Collections Section */
+        .collections-section {
+            padding: 50px 8%;
+            background-color: var(--light-gray);
+        }
+
+        .collections-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .collections-header h2 {
+            font-size: 2rem;
+            color: var(--black);
+        }
+
+        .collections-header a {
+            color: var(--primary-red);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .collections-header a i {
+            margin-left: 5px;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .collection-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .collection-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .collection-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 15px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .collection-places {
+            padding: 10px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* Restaurants Section */
+        .restaurants-section {
+            padding: 50px 8%;
+            background-color: var(--white);
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .restaurant-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-image {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .offer-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .restaurant-info {
+            padding: 15px;
+        }
+
+        .restaurant-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .restaurant-cuisines {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            background-color: #48c479;
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .rating i {
+            margin-right: 3px;
+            font-size: 0.7rem;
+        }
+
+        .delivery-time {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* App Section */
+        .app-section {
+            padding: 50px 8%;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .app-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .app-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .app-btn:hover {
+            background-color: #333;
+        }
+
+        .app-btn i {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .app-btn-text {
+            text-align: left;
+        }
+
+        .app-btn-text span:first-child {
+            font-size: 0.8rem;
+        }
+
+        .app-btn-text span:last-child {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 50px 8% 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-input {
+                padding: 12px 15px;
+            }
+
+            .search-btn {
+                padding: 12px;
+            }
+
+            .app-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a12a30d1-4e92-492c-86c7-f8cc56a2db74.png" alt="Zomato Mini">
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Restaurants</a> 
+                <a href="#">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Great Food Nearby</h1>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search restaurants...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section class="cities-section">
+        <div class="section-title">
+            <h2>Popular Locations</h2>
+            <p>Explore restaurants in these popular cities</p>
+        </div>
+        <div class="cities-grid">
+            <div class="city-card">
+                <div class="city-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e1fd6708-7c9f-4b42-9336-c96049e57239.png" alt="Mumbai street food">
+                </div>
+                <div class="city-info">
+                    <h3>Mumbai</h3>
+                    
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6fed5ac5-c3da-4039-aa88-00e596a106a5.png" alt="Bangalore cuisine">
+                </div>
+                <div class="city-info">
+                    <h3>Bangalore</h3>
+                    
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/88175695-645d-4ef5-bed7-4d96e105f816.png" alt="Marina Beach in Chennai at sunset">
+                </div>
+                <div class="city-info">
+                    <h3>Chennai</h3>
+                   
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a98d3e3b-fb2d-4ac0-9405-66cce8be2b2a.png" alt="Howrah Bridge over Hooghly River in Kolkata">
+                </div>
+                <div class="city-info">
+                    <h3>Kolkata</h3>
+                    
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0e21a8bd-97ef-47fc-be9c-85a2797606bd.png" alt="Sabarmati Ashram in Ahmedabad">
+                </div>
+                <div class="city-info">
+                    <h3>Ahmedabad</h3>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Restaurants Section -->
+    <section class="restaurants-section">
+        <div class="section-title">
+            <h2>Popular Restaurants</h2>
+            <p>Most popular restaurants near you</p>
+        </div>
+        <div class="restaurants-grid">
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2d86a562-1524-4cc1-a32b-61c3f4cf83a1.png" alt="Delicious pasta and pizza at Italian restaurant">
+                    <div class="offer-badge">40% OFF</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">La Pastaia</h3>
+                    <p class="restaurant-cuisines">Italian, Pizza, Pasta</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                            
+                        </div>
+                        <div class="delivery-time">30 min</div>
+                    </div>
+                </div>
+            </div>
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/05106374-0ceb-4850-8d5c-e86900e8e9b3.png" alt="Traditional North Indian thali meal">
+                    <div class="offer-badge">20% OFF</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Punjab Grill</h3>
+                    <p class="restaurant-cuisines">North Indian, Mughlai</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                            
+                        </div>
+                        <div class="delivery-time">25 min</div>
+                    </div>
+                </div>
+            </div>
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/198af821-a69a-490f-951a-3a3f2fae35f2.png" alt="Sushi and dim sum platter">
+                    <div class="offer-badge">BUY 1 GET 1 FREE</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Wok This Way</h3>
+                    <p class="restaurant-cuisines">Chinese, Japanese, Thai</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                            
+                        </div>
+                        <div class="delivery-time">35 min</div>
+                    </div>
+                </div>
+            </div>
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e5d1138f-7651-46cf-9e41-514614841d47.png" alt="Coffee and pastries in a cozy cafe">
+                    <div class="offer-badge">10% OFF</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">The Daily Grind</h3>
+                    <p class="restaurant-cuisines">Cafe, Continental, Bakery</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                            
+                        </div>
+                        <div class="delivery-time">20 min</div>
+                    </div>
+                </div>
+            </div>
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/851f83b8-3db6-41d0-8204-52892ec8d339.png" alt="Traditional South Indian breakfast">
+                    <div class="offer-badge">15% OFF</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">Sagar Ratna</h3>
+                    <p class="restaurant-cuisines">South Indian, Vegetarian</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                           
+                        </div>
+                        <div class="delivery-time">15 min</div>
+                    </div>
+                </div>
+            </div>
+            <div class="restaurant-card">
+                <div class="restaurant-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/12da2e43-f578-45c8-a63d-455baee51140.png" alt="Freshly baked bread and pastries">
+                    <div class="offer-badge">FREE DELIVERY</div>
+                </div>
+                <div class="restaurant-info">
+                    <h3 class="restaurant-name">The Cake Walk</h3>
+                    <p class="restaurant-cuisines">Bakery, Desserts, Coffee</p>
+                    <div class="restaurant-details">
+                        <div class="rating">
+                            
+                        </div>
+                        <div class="delivery-time">25 min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Section -->
+    <section class="app-section">
+        <div class="app-content">
+            <h2>Get the Zomato App</h2>
+            <p>Download the app to order food online from your favorite restaurants, track deliveries in real-time, and discover amazing deals</p>
+            <div class="app-buttons">
+                <a href="#" class="app-btn">
+                    <i class="fab fa-apple"></i>
+                    <div class="app-btn-text">
+                        <span>Download on the</span>
+                        <span>App Store</span>
+                    </div>
+                </a>
+                <a href="#" class="app-btn">
+                    <i class="fab fa-google-play"></i>
+                    <div class="app-btn-text">
+                        <span>Get it on</span>
+                        <span>Google Play</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About Zomato</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Culture</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Report Fraud</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>For Foodies</h3>
+                <ul>
+                    <li><a href="#">Code of Conduct</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Verified Users</a></li>
+                    <li><a href="#">Blogger Help</a></li>
+                    <li><a href="#">Developers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>For Restaurants</h3>
+                <ul>
+                    <li><a href="#">Add a Restaurant</a></li>
+                    <li><a href="#">Claim Your Listing</a></li>
+                    <li><a href="#">Business App</a></li>
+                    <li><a href="#">Restaurant Widgets</a></li>
+                    <li><a href="#">Products for Businesses</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Countries</h3>
+                <ul>
+                    <li><a href="#">India</a></li>
+                    <li><a href="#">Australia</a></li>
+                    <li><a href="#">Brazil</a></li>
+                    <li><a href="#">Canada</a></li>
+                    <li><a href="#">Indonesia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Help & Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Grievance Officer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Zomato Clone. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>
